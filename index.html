@@ -2,125 +2,118 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>Villager Kingdoms v3.0</title>
+<title>Villager Kingdoms v7.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-  body { background: linear-gradient(135deg, #1a4d2e 0%, #0f2818 100%); color: #fff; min-height: 100vh; padding: 20px; }
-  .container { max-width: 1100px; margin: 0 auto; }
-  h1 { font-size: 3em; text-align: center; margin: 30px 0; background: linear-gradient(90deg, #4ade80, #fbbf24, #4ade80); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 3s infinite; }
-  @keyframes shimmer { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.4); } }
-  .card { background: rgba(255,255,255,0.08); backdrop-filter: blur(15px); border: 2px solid rgba(74,222,128,0.4); border-radius: 20px; padding: 30px; margin: 20px 0; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 20px 0; }
-  .prof { background: rgba(74,222,128,0.15); padding: 18px; border-radius: 15px; border-left: 4px solid #4ade80; transition: transform 0.3s; }
-  .prof:hover { transform: translateY(-5px); }
-  .prof h3 { color: #4ade80; margin-bottom: 8px; }
-  .prof p { color: #d1d5db; font-size: 0.95em; line-height: 1.5; }
-  .prof .price { color: #fbbf24; font-weight: bold; margin-top: 8px; }
-  .download-btn { display: block; width: 100%; max-width: 500px; margin: 40px auto; padding: 25px; font-size: 1.5em; font-weight: bold; background: linear-gradient(135deg, #4ade80, #22c55e, #16a34a); color: #0f2818; border: none; border-radius: 15px; cursor: pointer; transition: all 0.3s; box-shadow: 0 6px 25px rgba(74,222,128,0.5); text-transform: uppercase; letter-spacing: 1px; }
-  .download-btn:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 10px 40px rgba(74,222,128,0.7); }
-  .download-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-  .status { text-align: center; margin-top: 20px; color: #4ade80; min-height: 30px; font-size: 1.1em; font-weight: bold; }
-  .badge { display: inline-block; background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0f2818; padding: 6px 15px; border-radius: 25px; font-size: 0.9em; font-weight: bold; margin-left: 15px; }
-  .stats { display: flex; justify-content: space-around; margin: 25px 0; background: rgba(0,0,0,0.3); padding: 20px; border-radius: 15px; flex-wrap: wrap; gap: 15px; }
-  .stat { text-align: center; }
-  .stat-value { font-size: 2em; font-weight: bold; color: #4ade80; }
-  .stat-label { color: #9ca3af; font-size: 0.9em; margin-top: 5px; }
-  .instructions ol { padding-left: 25px; }
-  .instructions li { margin: 10px 0; color: #d1d5db; line-height: 1.6; }
-  .section-title { color: #4ade80; margin-bottom: 18px; font-size: 1.6em; }
+  body { background: linear-gradient(135deg, #1a4d2e 0%, #0f2818 100%); color: #fff; min-height: 100vh; padding: 15px; }
+  .container { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 2em; text-align: center; margin: 20px 0; background: linear-gradient(90deg, #4ade80, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .card { background: rgba(255,255,255,0.08); border: 2px solid rgba(74,222,128,0.4); border-radius: 15px; padding: 20px; margin: 15px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 15px 0; }
+  .item { background: rgba(74,222,128,0.15); padding: 12px; border-radius: 10px; border-left: 3px solid #4ade80; }
+  .item h3 { color: #4ade80; margin-bottom: 5px; font-size: 1em; }
+  .item p { color: #d1d5db; font-size: 0.85em; line-height: 1.4; }
+  .price { color: #fbbf24; font-weight: bold; margin-top: 5px; font-size: 0.9em; }
+  .download-btn { display: block; width: 100%; max-width: 400px; margin: 30px auto; padding: 20px; font-size: 1.3em; font-weight: bold; background: linear-gradient(135deg, #4ade80, #22c55e); color: #0f2818; border: none; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 20px rgba(74,222,128,0.5); }
+  .download-btn:disabled { opacity: 0.5; }
+  .status { text-align: center; margin-top: 15px; color: #4ade80; font-weight: bold; }
+  .badge { background: #fbbf24; color: #0f2818; padding: 4px 10px; border-radius: 15px; font-size: 0.8em; font-weight: bold; }
+  .note { background: rgba(251,191,36,0.2); border: 2px solid #fbbf24; padding: 15px; border-radius: 10px; margin: 15px 0; }
+  .note h3 { color: #fbbf24; margin-bottom: 10px; }
+  .note ul { padding-left: 20px; color: #d1d5db; line-height: 1.6; }
+  .section-title { color: #4ade80; margin-bottom: 12px; font-size: 1.3em; }
+  .instructions ol { padding-left: 20px; }
+  .instructions li { margin: 8px 0; color: #d1d5db; line-height: 1.5; font-size: 0.95em; }
+  .compass-demo {
+    background: rgba(0,0,0,0.4); padding: 20px; border-radius: 10px; margin: 15px 0;
+    text-align: center; font-family: 'Courier New', monospace;
+  }
+  .compass-demo .arrow { font-size: 2.5em; color: #4ade80; margin: 10px 0; }
+  .compass-demo .info { color: #fbbf24; font-size: 1.1em; }
+  .compass-demo .dist { color: #d1d5db; font-size: 0.9em; margin-top: 5px; }
 </style>
 </head>
 <body>
 <div class="container">
-  <h1>👑 VILLAGER KINGDOMS <span class="badge">v3.0</span></h1>
+  <h1>👑 VILLAGER KINGDOMS <span class="badge">v7.0</span></h1>
 
-  <div class="stats">
-    <div class="stat"><div class="stat-value">4</div><div class="stat-label">Профессии</div></div>
-    <div class="stat"><div class="stat-value">5</div><div class="stat-label">Построек</div></div>
-    <div class="stat"><div class="stat-value">📖</div><div class="stat-label">Книга-панель</div></div>
-    <div class="stat"><div class="stat-value">🕯️</div><div class="stat-label">Свечки-маркеры</div></div>
-  </div>
-
-  <div class="card">
-    <h2 class="section-title">🏛️ Ратуша — сердце деревни</h2>
-    <p style="color:#d1d5db; line-height:1.7;">
-      Ратуша работает как маяк (зелёный луч вверх) и продаёт жителей разных профессий.
-      Каждый житель имеет свои уникальные способности и взаимодействует с миром.
-    </p>
-  </div>
-
-  <div class="card">
-    <h2 class="section-title">👥 Профессии жителей</h2>
-    <div class="grid">
-      <div class="prof">
-        <h3>🔨 Строитель</h3>
-        <p>Даёт свечку-маркер постройки. При установке маркера строит дом/шахту/кузницу. Чем больше строителей — тем быстрее.</p>
-        <div class="price">💎 3 изумруда</div>
-      </div>
-      <div class="prof">
-        <h3>⚔️ Воин</h3>
-        <p>Выбор оружия: лук/меч/топор. Прокачка оружия и брони за изумруды. Патрулирует и защищает деревню.</p>
-        <div class="price">💎 10 изумрудов</div>
-      </div>
-      <div class="prof">
-        <h3>⛏️ Шахтёр</h3>
-        <p>Продаёт стак факелов за 1 изумруд. Сам копает шахту 3x3 и кладёт ресурсы в сундук.</p>
-        <div class="price">💎 15 изумрудов</div>
-      </div>
-      <div class="prof">
-        <h3>🪓 Дровосек</h3>
-        <p>По команде идёт к ближайшему дереву, рубит и отдаёт брёвна игроку.</p>
-        <div class="price">💎 10 изумрудов</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2 class="section-title">🏗️ Постройки (у Строителя)</h2>
-    <div class="grid">
-      <div class="prof"><h3>🏠 Дом (1 место)</h3><div class="price">💎 10 изумрудов</div></div>
-      <div class="prof"><h3>🏡 Дом (2 места)</h3><div class="price">💎 18 изумрудов</div></div>
-      <div class="prof"><h3>🏘️ Дом (4 места)</h3><div class="price">💎 35 изумрудов</div></div>
-      <div class="prof"><h3>⛏️ Шахта</h3><div class="price">💎 20 изумрудов</div></div>
-      <div class="prof"><h3>🔨 Кузница</h3><div class="price">💎 15 изумрудов</div></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2 class="section-title">📖 Книга Королевства</h2>
-    <p style="color:#d1d5db; line-height:1.7;">
-      Панель управления всеми жителями. Показывает список: «4 жителя: 2 строителя, 1 воин, 1 шахтёр».
-      Нажимаете на жителя → выбираете действие:
-    </p>
-    <ul style="color:#d1d5db; padding-left:25px; margin-top:10px; line-height:1.8;">
-      <li><b>Шахтёр:</b> «Пойти в шахту» / «Отдать ресурсы»</li>
-      <li><b>Дровосек:</b> «Рубить дерево» / «Отдать брёвна»</li>
-      <li><b>Воин:</b> «Прокачать оружие» / «Прокачать броню» / «Патрулировать»</li>
-      <li><b>Строитель:</b> «Построить дом» / «Построить шахту» / «Построить кузницу»</li>
+  <div class="note">
+    <h3>🧭 Новое в v7.0 — Компас Королевства</h3>
+    <ul>
+      <li>✅ <b>Компас в инвентаре с самого начала</b> — указывает на деревню</li>
+      <li>✅ <b>Actionbar с направлением</b> — стрелка + расстояние в блоках</li>
+      <li>✅ <b>Обновление каждые 2 сек</b> — не лагает телефон</li>
+      <li>✅ <b>8 направлений</b>: ↑ ↗ → ↘ ↓ ↙ ← ↖</li>
+      <li>✅ <b>Если деревень нет</b> — показывает «Поставьте Ратушу!»</li>
     </ul>
   </div>
 
-  <button class="download-btn" id="downloadBtn" onclick="buildAndDownload()">📥 СКАЧАТЬ МОД (.MCADDON)</button>
+  <div class="card">
+    <h2 class="section-title">🧭 Как работает компас</h2>
+    <div class="compass-demo">
+      <div style="color:#9ca3af;">Actionbar (вверху экрана):</div>
+      <div class="arrow">↗</div>
+      <div class="info">👑 Деревня: 125 блоков</div>
+      <div class="dist">Держите компас в руке для точного направления</div>
+    </div>
+    <p style="color:#d1d5db; line-height:1.7; margin-top:15px;">
+      Держите <b>Компас Королевства</b> в руке — actionbar покажет стрелку и расстояние к ближайшей деревне.
+      Если деревень ещё нет — компас подскажет поставить Ратушу.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title">🔄 Цепочка работы</h2>
+    <p style="color:#d1d5db; line-height:1.8;">
+      <b>1.</b> Войдите в мир → получите <b>Компас + Ратушу + 50 💎</b><br>
+      <b>2.</b> Поставьте <b>Ратушу</b> → появятся маяк и сундук<br>
+      <b>3.</b> Компас сразу начнёт указывать на деревню!<br>
+      <b>4.</b> Тапните на <b>маяк</b> → наймите жителей<br>
+      <b>5.</b> <b>Дровосек</b> → дерево в сундук<br>
+      <b>6.</b> <b>Шахтёр</b> → камень в сундук<br>
+      <b>7.</b> <b>Строитель</b> → строит из ресурсов сундука
+    </p>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title">👥 Найм (за 💎)</h2>
+    <div class="grid">
+      <div class="item"><h3>🔨 Строитель</h3><p>Строит из ресурсов</p><div class="price">💎 3</div></div>
+      <div class="item"><h3>⚔️ Воин</h3><p>Защита, патруль</p><div class="price">💎 10</div></div>
+      <div class="item"><h3>⛏️ Шахтёр</h3><p>Камень → сундук</p><div class="price">💎 15</div></div>
+      <div class="item"><h3>🪓 Дровосек</h3><p>Дерево → сундук</p><div class="price">💎 10</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title">🏗️ Постройки (за ресурсы)</h2>
+    <div class="grid">
+      <div class="item"><h3>🏠 Дом (1)</h3><div class="price">🪵10 + 🪨5</div></div>
+      <div class="item"><h3>🏡 Дом (2)</h3><div class="price">🪵18 + 🪨10</div></div>
+      <div class="item"><h3>🏘️ Дом (4)</h3><div class="price">🪵35 + 🪨20</div></div>
+      <div class="item"><h3>⛏️ Шахта</h3><div class="price">🪵20 + 🪨15</div></div>
+      <div class="item"><h3>🔨 Кузница</h3><div class="price">🪵15 + 🪨10</div></div>
+    </div>
+  </div>
+
+  <button class="download-btn" id="downloadBtn" onclick="build()">📥 СКАЧАТЬ МОД (.MCADDON)</button>
   <div class="status" id="status"></div>
 
   <div class="card instructions">
     <h2 class="section-title">📋 Установка</h2>
     <ol>
-      <li>Нажмите «Скачать мод» → откройте <b>VillagerKingdoms_v3.mcaddon</b></li>
-      <li>Minecraft импортирует мод автоматически</li>
-      <li>Создайте мир → активируйте <b>оба пака</b> (Behavior + Resource)</li>
+      <li>Скачайте мод → откройте <b>VillagerKingdoms_v7.mcaddon</b></li>
+      <li>Создайте мир → активируйте <b>оба пака</b></li>
       <li>Включите <b>«Beta APIs»</b> и <b>«Читы»</b></li>
-      <li>Войдите в мир — получите <b>Ратушу + Книгу + 50 изумрудов</b></li>
-      <li>Поставьте Ратушу → нажмите → купите жителей</li>
-      <li>Держите Книгу в руке и нажмите — откроется панель управления</li>
+      <li>Войдите — получите <b>Компас + Ратушу + 50 💎</b></li>
+      <li>Поставьте Ратушу → компас покажет направление!</li>
     </ol>
   </div>
 </div>
 
 <script>
-// ============ ГЕНЕРАТОР ТЕКСТУР 32x32 ============
 function genTex(w, h, fn) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const ctx = c.getContext('2d'); fn(ctx, w, h);
@@ -134,141 +127,64 @@ function drawTownHall(ctx, w, h) {
   const g = ctx.createLinearGradient(0,0,0,h);
   g.addColorStop(0,'#8b9099'); g.addColorStop(1,'#5a5f68');
   ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle = '#4a4f58'; ctx.lineWidth = 1;
-  for (let y=0; y<h; y+=8) {
-    const o = (y/8)%2===0?0:8;
-    for (let x=o; x<w; x+=16) ctx.strokeRect(x,y,16,8);
-  }
   ctx.fillStyle = '#b91c1c';
   ctx.beginPath(); ctx.moveTo(0,h*0.35); ctx.lineTo(w/2,0); ctx.lineTo(w,h*0.35); ctx.closePath(); ctx.fill();
   ctx.fillStyle = '#78350f'; ctx.fillRect(w*0.35,h*0.5,w*0.3,h*0.5);
   ctx.fillStyle = '#fbbf24';
   ctx.fillRect(w*0.12,h*0.4,w*0.18,h*0.18);
   ctx.fillRect(w*0.7,h*0.4,w*0.18,h*0.18);
-  // Корона сверху (символ королевства)
-  ctx.fillStyle = '#fbbf24';
-  ctx.beginPath();
-  ctx.moveTo(w*0.3, h*0.05); ctx.lineTo(w*0.4, h*0.15); ctx.lineTo(w*0.5, h*0.05);
-  ctx.lineTo(w*0.6, h*0.15); ctx.lineTo(w*0.7, h*0.05);
-  ctx.lineTo(w*0.7, h*0.2); ctx.lineTo(w*0.3, h*0.2); ctx.closePath(); ctx.fill();
 }
 
-function drawBuilder(ctx, w, h) {
-  // Тело — зелёная роба
-  ctx.fillStyle = '#166534'; ctx.fillRect(w*0.25, h*0.4, w*0.5, h*0.5);
-  // Голова
-  ctx.fillStyle = '#fde68a'; ctx.fillRect(w*0.3, h*0.1, w*0.4, h*0.3);
-  // Волосы
-  ctx.fillStyle = '#78350f'; ctx.fillRect(w*0.3, h*0.1, w*0.4, h*0.08);
-  // Глаза
-  ctx.fillStyle = '#000'; ctx.fillRect(w*0.38, h*0.22, 2, 2); ctx.fillRect(w*0.55, h*0.22, 2, 2);
-  // Молоток в руке
-  ctx.fillStyle = '#78350f'; ctx.fillRect(w*0.7, h*0.5, w*0.15, h*0.05);
-  ctx.fillStyle = '#6b7280'; ctx.fillRect(w*0.8, h*0.4, w*0.12, h*0.2);
-  // Фартук
-  ctx.fillStyle = '#92400e'; ctx.fillRect(w*0.3, h*0.5, w*0.4, h*0.3);
+function drawHouseSmall(ctx, w, h) {
+  ctx.fillStyle = '#a16207'; ctx.fillRect(0, h*0.3, w, h*0.7);
+  ctx.fillStyle = '#d97706';
+  ctx.beginPath(); ctx.moveTo(0, h*0.3); ctx.lineTo(w/2, 0); ctx.lineTo(w, h*0.3); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#1f2937'; ctx.fillRect(w*0.4, h*0.6, w*0.2, h*0.4);
 }
 
-function drawWarrior(ctx, w, h) {
-  // Тело — красная роба
-  ctx.fillStyle = '#991b1b'; ctx.fillRect(w*0.25, h*0.4, w*0.5, h*0.5);
-  // Голова
-  ctx.fillStyle = '#fde68a'; ctx.fillRect(w*0.3, h*0.1, w*0.4, h*0.3);
-  // Шлем
-  ctx.fillStyle = '#6b7280'; ctx.fillRect(w*0.28, h*0.08, w*0.44, h*0.12);
-  ctx.fillStyle = '#dc2626'; ctx.fillRect(w*0.45, h*0.02, w*0.1, h*0.1);
-  // Глаза
-  ctx.fillStyle = '#000'; ctx.fillRect(w*0.38, h*0.22, 2, 2); ctx.fillRect(w*0.55, h*0.22, 2, 2);
-  // Меч
-  ctx.fillStyle = '#d1d5db'; ctx.fillRect(w*0.8, h*0.2, w*0.05, h*0.5);
-  ctx.fillStyle = '#78350f'; ctx.fillRect(w*0.75, h*0.65, w*0.15, h*0.08);
-  // Щит
-  ctx.fillStyle = '#1e40af'; ctx.fillRect(w*0.05, h*0.4, w*0.2, h*0.3);
-  ctx.fillStyle = '#fbbf24'; ctx.fillRect(w*0.12, h*0.5, w*0.06, h*0.1);
+function drawHouseMed(ctx, w, h) {
+  ctx.fillStyle = '#92400e'; ctx.fillRect(0, h*0.25, w, h*0.75);
+  ctx.fillStyle = '#1e40af';
+  ctx.beginPath(); ctx.moveTo(0, h*0.25); ctx.lineTo(w/2, 0); ctx.lineTo(w, h*0.25); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#1f2937'; ctx.fillRect(w*0.38, h*0.65, w*0.24, h*0.35);
 }
 
-function drawMiner(ctx, w, h) {
-  // Тело — серая роба
-  ctx.fillStyle = '#4b5563'; ctx.fillRect(w*0.25, h*0.4, w*0.5, h*0.5);
-  // Голова
-  ctx.fillStyle = '#fde68a'; ctx.fillRect(w*0.3, h*0.15, w*0.4, h*0.3);
-  // Каска
-  ctx.fillStyle = '#fbbf24'; ctx.fillRect(w*0.25, h*0.08, w*0.5, h*0.1);
-  ctx.fillStyle = '#f59e0b'; ctx.fillRect(w*0.4, h*0.02, w*0.2, h*0.08);
-  // Лампа на каске
-  ctx.fillStyle = '#fff'; ctx.fillRect(w*0.45, h*0.05, w*0.1, h*0.05);
-  // Глаза
-  ctx.fillStyle = '#000'; ctx.fillRect(w*0.38, h*0.25, 2, 2); ctx.fillRect(w*0.55, h*0.25, 2, 2);
-  // Кирка
-  ctx.fillStyle = '#78350f'; ctx.fillRect(w*0.75, h*0.3, w*0.05, h*0.4);
-  ctx.fillStyle = '#6b7280'; ctx.fillRect(w*0.65, h*0.25, w*0.25, h*0.08);
+function drawHouseLarge(ctx, w, h) {
+  ctx.fillStyle = '#78350f'; ctx.fillRect(0, h*0.2, w, h*0.8);
+  ctx.fillStyle = '#b91c1c';
+  ctx.beginPath(); ctx.moveTo(0, h*0.2); ctx.lineTo(w/2, 0); ctx.lineTo(w, h*0.2); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#1f2937'; ctx.fillRect(w*0.38, h*0.65, w*0.24, h*0.35);
 }
 
-function drawLumberjack(ctx, w, h) {
-  // Тело — клетчатая рубашка
-  ctx.fillStyle = '#991b1b'; ctx.fillRect(w*0.25, h*0.4, w*0.5, h*0.5);
-  ctx.fillStyle = '#450a0a';
-  for (let i=0; i<5; i++) ctx.fillRect(w*0.25, h*0.4+i*h*0.1, w*0.5, 1);
-  for (let i=0; i<5; i++) ctx.fillRect(w*0.25+i*w*0.1, h*0.4, 1, h*0.5);
-  // Голова
-  ctx.fillStyle = '#fde68a'; ctx.fillRect(w*0.3, h*0.1, w*0.4, h*0.3);
-  // Борода
-  ctx.fillStyle = '#78350f'; ctx.fillRect(w*0.32, h*0.28, w*0.36, h*0.1);
-  // Шапка
-  ctx.fillStyle = '#166534'; ctx.fillRect(w*0.28, h*0.05, w*0.44, h*0.1);
-  // Глаза
-  ctx.fillStyle = '#000'; ctx.fillRect(w*0.38, h*0.2, 2, 2); ctx.fillRect(w*0.55, h*0.2, 2, 2);
-  // Топор
-  ctx.fillStyle = '#78350f'; ctx.fillRect(w*0.78, h*0.3, w*0.05, h*0.5);
-  ctx.fillStyle = '#6b7280'; ctx.fillRect(w*0.7, h*0.3, w*0.2, h*0.15);
+function drawMine(ctx, w, h) {
+  ctx.fillStyle = '#374151'; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#1f2937'; ctx.fillRect(w*0.2, h*0.3, w*0.6, h*0.7);
+  ctx.fillStyle = '#78350f';
+  ctx.fillRect(w*0.15, h*0.25, w*0.7, h*0.05);
 }
 
-function drawBook(ctx, w, h) {
-  // Обложка
-  ctx.fillStyle = '#78350f'; ctx.fillRect(w*0.15, h*0.1, w*0.7, h*0.8);
-  // Страницы
-  ctx.fillStyle = '#fef3c7'; ctx.fillRect(w*0.2, h*0.15, w*0.6, h*0.7);
-  // Золотой узор
-  ctx.fillStyle = '#fbbf24';
-  ctx.fillRect(w*0.3, h*0.3, w*0.4, 2);
-  ctx.fillRect(w*0.3, h*0.65, w*0.4, 2);
-  // Корона
-  ctx.beginPath();
-  ctx.moveTo(w*0.4, h*0.4); ctx.lineTo(w*0.45, h*0.5); ctx.lineTo(w*0.5, h*0.4);
-  ctx.lineTo(w*0.55, h*0.5); ctx.lineTo(w*0.6, h*0.4);
-  ctx.lineTo(w*0.6, h*0.55); ctx.lineTo(w*0.4, h*0.55); ctx.closePath(); ctx.fill();
-  // Корешок
-  ctx.fillStyle = '#451a03'; ctx.fillRect(w*0.15, h*0.1, w*0.05, h*0.8);
+function drawSmithy(ctx, w, h) {
+  ctx.fillStyle = '#6b7280'; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#dc2626';
+  ctx.beginPath(); ctx.moveTo(0, h*0.3); ctx.lineTo(w/2, 0); ctx.lineTo(w, h*0.3); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#1f2937'; ctx.fillRect(w*0.35, h*0.55, w*0.3, h*0.45);
 }
 
-function drawMarker(ctx, w, h) {
-  // Свечка
-  ctx.fillStyle = '#fef3c7'; ctx.fillRect(w*0.4, h*0.3, w*0.2, h*0.6);
-  // Фитиль
-  ctx.fillStyle = '#1f2937'; ctx.fillRect(w*0.48, h*0.2, w*0.04, h*0.12);
-  // Пламя
-  ctx.fillStyle = '#fbbf24';
-  ctx.beginPath(); ctx.ellipse(w*0.5, h*0.15, w*0.08, h*0.12, 0, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = '#ef4444';
-  ctx.beginPath(); ctx.ellipse(w*0.5, h*0.17, w*0.04, h*0.06, 0, 0, Math.PI*2); ctx.fill();
-}
-
-// ============ МАНИФЕСТЫ ============
 const BP_MAN = {
   format_version: 2,
   header: {
-    name: "Villager Kingdoms v3 BP",
-    description: "Управление королевством жителей v3.0",
-    uuid: "11111111-2222-3333-4444-555555555555",
-    version: [3, 0, 0],
+    name: "VK v7 BP",
+    description: "Королевства жителей v7.0 (Compass)",
+    uuid: "77777777-8888-9999-aaaa-bbbbbbbbbbbb",
+    version: [7, 0, 0],
     min_engine_version: [1, 21, 0]
   },
   modules: [{
-    type: "data", uuid: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee", version: [3, 0, 0]
+    type: "data", uuid: "aaaaaaaa-1111-2222-3333-777777777777", version: [7, 0, 0]
   }, {
     type: "script", language: "javascript",
-    uuid: "bbbbbbbb-cccc-dddd-eeee-ffffffffffff",
-    entry: "scripts/main.js", version: [3, 0, 0]
+    uuid: "bbbbbbbb-2222-3333-4444-888888888888",
+    entry: "scripts/main.js", version: [7, 0, 0]
   }],
   dependencies: [
     { module_name: "@minecraft/server", version: "1.17.0" },
@@ -279,15 +195,14 @@ const BP_MAN = {
 const RP_MAN = {
   format_version: 2,
   header: {
-    name: "Villager Kingdoms v3 RP",
-    description: "Ресурсы VK v3.0",
-    uuid: "cccccccc-dddd-eeee-ffff-000000000000",
-    version: [3, 0, 0], min_engine_version: [1, 21, 0]
+    name: "VK v7 RP",
+    description: "Ресурсы VK v7.0",
+    uuid: "cccccccc-3333-4444-5555-999999999999",
+    version: [7, 0, 0], min_engine_version: [1, 21, 0]
   },
-  modules: [{ type: "resources", uuid: "dddddddd-eeee-ffff-0000-111111111111", version: [3, 0, 0] }]
+  modules: [{ type: "resources", uuid: "dddddddd-4444-5555-6666-aaaaaaaaaaaa", version: [7, 0, 0] }]
 };
 
-// ============ БЛОКИ ============
 const BLOCKS_JSON = {
   format_version: [1,1,0],
   "vk:town_hall": { textures: "vk_town_hall", sound: "stone" },
@@ -298,7 +213,7 @@ const BLOCKS_JSON = {
   "vk:smithy": { textures: "vk_smithy", sound: "stone" }
 };
 
-function makeBlock(id, light, tags) {
+function makeBlock(id, light) {
   return {
     format_version: "1.20.80",
     "minecraft:block": {
@@ -307,21 +222,19 @@ function makeBlock(id, light, tags) {
         "minecraft:geometry": "minecraft:geometry.full_block",
         "minecraft:material_instances": { "*": { texture: id.replace("vk:",""), render_method: "opaque" } },
         "minecraft:destructible_by_mining": { seconds_to_destroy: 4 },
-        "minecraft:light_emission": light,
-        ...tags
+        "minecraft:light_emission": light
       }
     }
   };
 }
 
-const B_TOWN = makeBlock("vk:town_hall", 12, { "tag:town_hall": {} });
-const B_HS = makeBlock("vk:house_small", 5, { "tag:house": {}, "tag:house_small": {} });
-const B_HM = makeBlock("vk:house_medium", 6, { "tag:house": {}, "tag:house_medium": {} });
-const B_HL = makeBlock("vk:house_large", 7, { "tag:house": {}, "tag:house_large": {} });
-const B_MINE = makeBlock("vk:mine", 3, { "tag:mine": {} });
-const B_SMITH = makeBlock("vk:smithy", 8, { "tag:smithy": {} });
+const B_TOWN = makeBlock("vk:town_hall", 12);
+const B_HS = makeBlock("vk:house_small", 5);
+const B_HM = makeBlock("vk:house_medium", 6);
+const B_HL = makeBlock("vk:house_large", 7);
+const B_MINE = makeBlock("vk:mine", 3);
+const B_SMITH = makeBlock("vk:smithy", 8);
 
-// ============ РЕЦЕПТЫ ============
 const R_TOWN = {
   format_version: "1.20.10",
   "minecraft:recipe_shaped": {
@@ -333,72 +246,39 @@ const R_TOWN = {
   }
 };
 
-// ============ ENTITY ЖИТЕЛЕЙ ============
-function makeVillager(id, name, family) {
+function makeVillager(id, family) {
   return {
     format_version: "1.20.80",
     "minecraft:entity": {
-      description: {
-        identifier: id,
-        is_spawnable: true, is_summonable: true, is_experimental: false
-      },
-      component_groups: {},
+      description: { identifier: id, is_spawnable: true, is_summonable: true },
       components: {
         "minecraft:type_family": { family: [family, "mob"] },
         "minecraft:collision_box": { width: 0.6, height: 1.9 },
         "minecraft:health": { value: 30, max: 30 },
         "minecraft:movement": { value: 0.3 },
-        "minecraft:navigation.walk": { can_walk: true, avoid_water: true, can_path_over_water: false },
+        "minecraft:navigation.walk": { can_walk: true, avoid_water: true },
         "minecraft:movement.basic": {},
         "minecraft:jump.static": {},
-        "minecraft:can_climb": {},
         "minecraft:physics": {},
-        "minecraft:pushable": { is_pushable: true, is_pushable_by_piston: true },
-        "minecraft:knockback_resistance": { value: 0.1 },
-        "minecraft:nameable": { always_show: true, allow_name_tag_renaming: false },
-        "minecraft:behavior.look_at_player": { priority: 7, look_distance: 6, probability: 0.02 },
-        "minecraft:behavior.random_stroll": { priority: 8, speed_multiplier: 0.6 },
-        "minecraft:behavior.float": { priority: 0 }
-      },
-      events: {}
+        "minecraft:pushable": { is_pushable: true },
+        "minecraft:nameable": { always_show: true }
+      }
     }
   };
 }
 
-const E_BUILDER = makeVillager("vk:builder", "Строитель", "vk_builder");
-const E_WARRIOR = makeVillager("vk:warrior", "Воин", "vk_warrior");
-const E_MINER = makeVillager("vk:miner", "Шахтёр", "vk_miner");
-const E_LUMBER = makeVillager("vk:lumberjack", "Дровосек", "vk_lumberjack");
+const E_BUILDER = makeVillager("vk:builder", "vk_builder");
+const E_WARRIOR = makeVillager("vk:warrior", "vk_warrior");
+const E_MINER = makeVillager("vk:miner", "vk_miner");
+const E_LUMBER = makeVillager("vk:lumberjack", "vk_lumberjack");
 
-// ============ ЧАСТИЦЫ ============
-const P_BEACON = {
-  format_version: "1.10.0",
-  particle_effect: {
-    description: { identifier: "vk:green_beacon" },
-    components: {
-      "minecraft:emitter_rate_steady": { rate: 30 },
-      "minecraft:emitter_lifetime_looping": { active_time: 4 },
-      "minecraft:emitter_shape_point": {},
-      "minecraft:particle_lifetime_expression": { max_lifetime: 2 },
-      "minecraft:particle_initial_speed": 2.5,
-      "minecraft:particle_motion_dynamic": { linear_acceleration: [0, 1.5, 0] },
-      "minecraft:particle_appearance_billboard": {
-        size: [0.4, 0.4], face_camera_mode: "rotate_xyz",
-        uv: { texture_width: 16, texture_height: 16, uv: [0,0], uv_size: [16,16] }
-      },
-      "minecraft:particle_appearance_tinting": { color: [0.2, 1.0, 0.3, 0.9] }
-    }
-  }
-};
-
-// ============ ENTITY ДЛЯ МАЯКА ============
 const E_BEACON = {
   format_version: "1.20.80",
   "minecraft:entity": {
     description: { identifier: "vk:beacon_core", is_spawnable: false, is_summonable: true },
     components: {
-      "minecraft:collision_box": { width: 0.1, height: 0.1 },
-      "minecraft:health": { value: 1, max: 1 },
+      "minecraft:collision_box": { width: 0.6, height: 1.9 },
+      "minecraft:health": { value: 100, max: 100 },
       "minecraft:damage_sensor": { triggers: { cause: "all", deals_damage: false } },
       "minecraft:pushable": { is_pushable: false, is_pushable_by_piston: false },
       "minecraft:fire_immune": true,
@@ -409,10 +289,29 @@ const E_BEACON = {
   }
 };
 
-// ============ ТЕКСТУРЫ ============
+const P_BEACON = {
+  format_version: "1.10.0",
+  particle_effect: {
+    description: { identifier: "vk:green_beacon" },
+    components: {
+      "minecraft:emitter_rate_steady": { rate: 15 },
+      "minecraft:emitter_lifetime_looping": { active_time: 4 },
+      "minecraft:emitter_shape_point": {},
+      "minecraft:particle_lifetime_expression": { max_lifetime: 2 },
+      "minecraft:particle_initial_speed": 2,
+      "minecraft:particle_motion_dynamic": { linear_acceleration: [0, 1.2, 0] },
+      "minecraft:particle_appearance_billboard": {
+        size: [0.3, 0.3], face_camera_mode: "rotate_xyz",
+        uv: { texture_width: 16, texture_height: 16, uv: [0,0], uv_size: [16,16] }
+      },
+      "minecraft:particle_appearance_tinting": { color: [0.2, 1.0, 0.3, 0.8] }
+    }
+  }
+};
+
 const TERRAIN = {
   num_mip_levels: 4, padding: 8,
-  resource_pack_name: "VK v3", texture_name: "atlas.terrain",
+  resource_pack_name: "VK v7", texture_name: "atlas.terrain",
   texture_data: {
     "vk_town_hall": { textures: "textures/blocks/vk_town_hall" },
     "vk_house_small": { textures: "textures/blocks/vk_house_small" },
@@ -423,55 +322,7 @@ const TERRAIN = {
   }
 };
 
-// Простые текстуры для новых блоков
-function drawHouseSmall(ctx, w, h) {
-  ctx.fillStyle = '#a16207'; ctx.fillRect(0, h*0.3, w, h*0.7);
-  ctx.fillStyle = '#d97706';
-  ctx.beginPath(); ctx.moveTo(0, h*0.3); ctx.lineTo(w/2, 0); ctx.lineTo(w, h*0.3); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#1f2937'; ctx.fillRect(w*0.4, h*0.6, w*0.2, h*0.4);
-  ctx.fillStyle = '#fbbf24'; ctx.fillRect(w*0.15, h*0.5, w*0.15, h*0.15);
-}
-function drawHouseMed(ctx, w, h) {
-  ctx.fillStyle = '#92400e'; ctx.fillRect(0, h*0.25, w, h*0.75);
-  ctx.fillStyle = '#1e40af';
-  ctx.beginPath(); ctx.moveTo(0, h*0.25); ctx.lineTo(w/2, 0); ctx.lineTo(w, h*0.25); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#1f2937'; ctx.fillRect(w*0.38, h*0.65, w*0.24, h*0.35);
-  ctx.fillStyle = '#fbbf24';
-  ctx.fillRect(w*0.1, h*0.4, w*0.12, h*0.15);
-  ctx.fillRect(w*0.78, h*0.4, w*0.12, h*0.15);
-}
-function drawHouseLarge(ctx, w, h) {
-  ctx.fillStyle = '#78350f'; ctx.fillRect(0, h*0.2, w, h*0.8);
-  ctx.fillStyle = '#b91c1c';
-  ctx.beginPath(); ctx.moveTo(0, h*0.2); ctx.lineTo(w/2, 0); ctx.lineTo(w, h*0.2); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#1f2937'; ctx.fillRect(w*0.38, h*0.65, w*0.24, h*0.35);
-  ctx.fillStyle = '#fbbf24';
-  for (let i=0; i<4; i++) ctx.fillRect(w*0.08+i*w*0.24, h*0.4, w*0.12, h*0.15);
-}
-function drawMine(ctx, w, h) {
-  ctx.fillStyle = '#374151'; ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = '#1f2937'; ctx.fillRect(w*0.2, h*0.3, w*0.6, h*0.7);
-  ctx.fillStyle = '#78350f';
-  ctx.fillRect(w*0.15, h*0.25, w*0.7, h*0.05);
-  ctx.fillRect(w*0.15, h*0.25, w*0.05, h*0.75);
-  ctx.fillRect(w*0.8, h*0.25, w*0.05, h*0.75);
-  ctx.fillStyle = '#fbbf24'; ctx.fillRect(w*0.45, h*0.5, w*0.1, h*0.1);
-}
-function drawSmithy(ctx, w, h) {
-  ctx.fillStyle = '#6b7280'; ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = '#dc2626';
-  ctx.beginPath(); ctx.moveTo(0, h*0.3); ctx.lineTo(w/2, 0); ctx.lineTo(w, h*0.3); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#1f2937'; ctx.fillRect(w*0.35, h*0.55, w*0.3, h*0.45);
-  // Наковальня
-  ctx.fillStyle = '#374151'; ctx.fillRect(w*0.15, h*0.7, w*0.2, h*0.1);
-  ctx.fillRect(w*0.18, h*0.65, w*0.14, h*0.05);
-  // Огонь
-  ctx.fillStyle = '#fbbf24'; ctx.fillRect(w*0.65, h*0.7, w*0.15, h*0.15);
-  ctx.fillStyle = '#ef4444'; ctx.fillRect(w*0.68, h*0.65, w*0.09, h*0.1);
-}
-
-const LANG = `itemGroup.name.vk=Королевства Жителей
-tile.vk:town_hall.name=§aРатуша
+const LANG = `tile.vk:town_hall.name=§aРатуша
 tile.vk:house_small.name=§6Дом (1 место)
 tile.vk:house_medium.name=§6Дом (2 места)
 tile.vk:house_large.name=§6Дом (4 места)
@@ -481,20 +332,20 @@ entity.vk:builder.name=§eСтроитель
 entity.vk:warrior.name=§cВоин
 entity.vk:miner.name=§bШахтёр
 entity.vk:lumberjack.name=§aДровосек
-entity.vk:beacon_core.name=Маяк
+entity.vk:beacon_core.name=§aМаяк Королевства
 `;
 
 // ============ ГЛАВНЫЙ СКРИПТ ============
 const MAIN_JS = `
-import { world, system, ItemStack, EntityInventoryComponent } from '@minecraft/server';
-import { ActionFormData, MessageFormData } from '@minecraft/server-ui';
+import { world, system, ItemStack } from '@minecraft/server';
+import { ActionFormData } from '@minecraft/server-ui';
 
-// ============ DATA MANAGER ============
 class DM {
   constructor() {
-    this.VK = 'vk_villagers';
-    this.BK = 'vk_builds';
-    this.SK = 'vk_spawned';
+    this.VK = 'vk_v';
+    this.BK = 'vk_b';
+    this.SK = 'vk_s';
+    this.VLG = 'vk_villages';
   }
   _get(k, def) {
     try { const r = world.getDynamicProperty(k); return r ? JSON.parse(r) : def; }
@@ -502,38 +353,44 @@ class DM {
   }
   _set(k, v) { world.setDynamicProperty(k, JSON.stringify(v)); }
   
-  getVillagers() { return this._get(this.VK, []); }
-  saveVillager(v) {
-    const list = this.getVillagers();
+  getV() { return this._get(this.VK, []); }
+  saveV(v) {
+    const list = this.getV();
     const idx = list.findIndex(x => x.id === v.id);
     if (idx >= 0) list[idx] = v; else list.push(v);
     this._set(this.VK, list);
   }
-  removeVillager(id) {
-    const list = this.getVillagers().filter(x => x.id !== id);
-    this._set(this.VK, list);
-  }
-  getVillagerByEntity(eid) {
-    return this.getVillagers().find(v => v.entityId === eid);
-  }
+  removeV(id) { this._set(this.VK, this.getV().filter(x => x.id !== id)); }
   
-  getBuilds() { return this._get(this.BK, []); }
-  saveBuild(b) {
-    const list = this.getBuilds();
+  getB() { return this._get(this.BK, []); }
+  saveB(b) {
+    const list = this.getB();
     const idx = list.findIndex(x => x.id === b.id);
     if (idx >= 0) list[idx] = b; else list.push(b);
     this._set(this.BK, list);
   }
   
-  hasSpawned(pid) { return this._get(this.SK, []).includes(pid); }
-  markSpawned(pid) {
+  getVillages() { return this._get(this.VLG, []); }
+  saveVillage(vl) {
+    const list = this.getVillages();
+    const idx = list.findIndex(x => x.id === vl.id);
+    if (idx >= 0) list[idx] = vl; else list.push(vl);
+    this._set(this.VLG, list);
+  }
+  removeVillage(id) { this._set(this.VLG, this.getVillages().filter(x => x.id !== id)); }
+  
+  findVillageByBeacon(beaconId) {
+    return this.getVillages().find(vl => vl.beaconId === beaconId);
+  }
+  
+  hasS(pid) { return this._get(this.SK, []).includes(pid); }
+  markS(pid) {
     const list = this._get(this.SK, []);
     if (!list.includes(pid)) { list.push(pid); this._set(this.SK, list); }
   }
 }
 const dm = new DM();
 
-// ============ УТИЛИТЫ ============
 function countItem(inv, typeId) {
   let c = 0;
   for (let i = 0; i < inv.size; i++) {
@@ -556,160 +413,180 @@ function removeItems(inv, typeId, amount) {
   }
 }
 
-function makeMarker(buildType, buildName) {
-  const item = new ItemStack('minecraft:candle', 1);
-  item.nameTag = '§eМаркер: §f' + buildName;
-  item.setDynamicProperty('vk_build_type', buildType);
-  item.setDynamicProperty('vk_build_name', buildName);
-  return item;
+function getChestContainer(village) {
+  if (!village.chestLoc) return null;
+  const [x, y, z] = village.chestLoc.split(',').map(Number);
+  try {
+    const dim = world.getDimension('overworld');
+    const block = dim.getBlock({ x, y, z });
+    if (!block || block.typeId !== 'minecraft:chest') return null;
+    const inv = block.getComponent('minecraft:inventory');
+    return inv ? inv.container : null;
+  } catch(e) { return null; }
 }
 
-function makeBook() {
-  const item = new ItemStack('minecraft:book', 1);
-  item.nameTag = '§6§lКнига Королевства';
-  item.setLore(['§7Нажмите ПКМ для управления жителями']);
-  return item;
+function countInChest(village, typeId) {
+  const cont = getChestContainer(village);
+  if (!cont) return 0;
+  return countItem(cont, typeId);
 }
 
-// ============ ЦЕНЫ ============
+function removeFromChest(village, typeId, amount) {
+  const cont = getChestContainer(village);
+  if (!cont) return false;
+  if (countItem(cont, typeId) < amount) return false;
+  removeItems(cont, typeId, amount);
+  return true;
+}
+
+function addToChest(village, typeId, amount) {
+  const cont = getChestContainer(village);
+  if (!cont) return false;
+  try {
+    const stack = new ItemStack(typeId, amount);
+    cont.addItem(stack);
+    return true;
+  } catch(e) { return false; }
+}
+
 const JOBS = {
-  builder: { name: '§eСтроитель', cost: 3, entityId: 'vk:builder' },
-  warrior: { name: '§cВоин', cost: 10, entityId: 'vk:warrior' },
-  miner: { name: '§bШахтёр', cost: 15, entityId: 'vk:miner' },
-  lumberjack: { name: '§aДровосек', cost: 10, entityId: 'vk:lumberjack' }
+  builder: { name: '§eСтроитель', cost: 3, eid: 'vk:builder' },
+  warrior: { name: '§cВоин', cost: 10, eid: 'vk:warrior' },
+  miner: { name: '§bШахтёр', cost: 15, eid: 'vk:miner' },
+  lumberjack: { name: '§aДровосек', cost: 10, eid: 'vk:lumberjack' }
 };
 
 const BUILDS = {
-  house_small: { name: 'Дом (1 место)', cost: 10, block: 'vk:house_small', capacity: 1 },
-  house_medium: { name: 'Дом (2 места)', cost: 18, block: 'vk:house_medium', capacity: 2 },
-  house_large: { name: 'Дом (4 места)', cost: 35, block: 'vk:house_large', capacity: 4 },
-  mine: { name: 'Шахта', cost: 20, block: 'vk:mine', capacity: 0 },
-  smithy: { name: 'Кузница', cost: 15, block: 'vk:smithy', capacity: 0 }
+  house1: { name: 'Дом (1 место)', wood: 10, stone: 5, block: 'vk:house_small' },
+  house2: { name: 'Дом (2 места)', wood: 18, stone: 10, block: 'vk:house_medium' },
+  house4: { name: 'Дом (4 места)', wood: 35, stone: 20, block: 'vk:house_large' },
+  mine: { name: 'Шахта', wood: 20, stone: 15, block: 'vk:mine' },
+  smithy: { name: 'Кузница', wood: 15, stone: 10, block: 'vk:smithy' }
 };
+
+// ============ КОМПАС КОРОЛЕВСТВА ============
+function makeCompass() {
+  const item = new ItemStack('minecraft:compass', 1);
+  item.nameTag = '§a§lКомпас Королевства';
+  item.setLore(['§7Указывает на ближайшую деревню', '§7Держите в руке для направления']);
+  return item;
+}
+
+// Расчёт направления (8 стрелок)
+function getDirectionArrow(angle) {
+  // angle в градусах: 0 = Север, 90 = Восток, 180 = Юг, 270 = Запад
+  const arrows = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'];
+  const index = Math.round(angle / 45) % 8;
+  return arrows[index];
+}
+
+function findNearestVillage(playerLoc) {
+  const villages = dm.getVillages();
+  if (villages.length === 0) return null;
+  
+  let nearest = null;
+  let minDist = Infinity;
+  
+  villages.forEach(vl => {
+    if (!vl.beaconLoc) return;
+    const [bx, by, bz] = vl.beaconLoc.split(',').map(Number);
+    const dx = bx - playerLoc.x;
+    const dz = bz - playerLoc.z;
+    const dist = Math.sqrt(dx*dx + dz*dz);
+    if (dist < minDist) {
+      minDist = dist;
+      nearest = { village: vl, distance: dist, dx: dx, dz: dz };
+    }
+  });
+  
+  return nearest;
+}
 
 // ============ СТАРТ ============
 world.afterEvents.playerSpawn.subscribe((ev) => {
   if (!ev.initialSpawn) return;
   const p = ev.player;
-  if (dm.hasSpawned(p.id)) return;
-  dm.markSpawned(p.id);
+  if (dm.hasS(p.id)) return;
+  dm.markS(p.id);
   
   system.runTimeout(() => {
     try {
       const inv = p.getComponent('minecraft:inventory').container;
       inv.addItem(new ItemStack('vk:town_hall', 1));
-      inv.addItem(makeBook());
+      inv.addItem(makeCompass());
       inv.addItem(new ItemStack('minecraft:emerald', 50));
       
-      p.sendMessage('§a§l════════════════════════════');
-      p.sendMessage('§a§l  👑 VILLAGER KINGDOMS v3.0');
-      p.sendMessage('§a§l════════════════════════════');
+      p.sendMessage('§a§l=== VILLAGER KINGDOMS v7.0 ===');
       p.sendMessage('§7В инвентаре:');
-      p.sendMessage('  §a• Ратуша §8(поставьте — появится маяк)');
-      p.sendMessage('  §6• Книга Королевства §8(управление жителями)');
-      p.sendMessage('  §e• 50 изумрудов §8(для найма)');
+      p.sendMessage('  §a• Ратуша §8(поставьте для деревни)');
+      p.sendMessage('  §a• Компас Королевства §8(указывает на деревню)');
+      p.sendMessage('  §e• 50 изумрудов');
       p.sendMessage('');
-      p.sendMessage('§7Нажмите на Ратушу → купите жителей!');
-      p.sendMessage('§a§l════════════════════════════');
-    } catch(e) { console.error('[VK] start:', e); }
+      p.sendMessage('§7Держите компас в руке — увидите направление!');
+      p.sendMessage('§a§l==============================');
+    } catch(e) { console.error(e); }
   }, 40);
 });
 
-// ============ РАТУША: СПАВН МАЯКА ============
+// ============ УСТАНОВКА РАТУШИ ============
 world.afterEvents.playerPlaceBlock.subscribe((ev) => {
   if (!ev.block.permutation.matches('vk:town_hall')) return;
   const loc = ev.block.location;
+  const dim = ev.block.dimension;
+  
   try {
-    ev.block.dimension.spawnEntity('vk:beacon_core', {
-      x: loc.x + 0.5, y: loc.y + 1.0, z: loc.z + 0.5
+    const beaconLoc = { x: loc.x - 1, y: loc.y + 1, z: loc.z };
+    const beacon = dim.spawnEntity('vk:beacon_core', beaconLoc);
+    
+    const chestLoc = { x: loc.x + 1, y: loc.y, z: loc.z };
+    dim.setBlockType('minecraft:chest', chestLoc);
+    
+    const vlId = 'vl_' + Date.now();
+    dm.saveVillage({
+      id: vlId,
+      townHallLoc: loc.x + ',' + loc.y + ',' + loc.z,
+      beaconLoc: beaconLoc.x + ',' + beaconLoc.y + ',' + beaconLoc.z,
+      chestLoc: chestLoc.x + ',' + chestLoc.y + ',' + chestLoc.z,
+      beaconId: beacon.id
     });
-    ev.player.sendMessage('§a[Ратуша] Маяк активирован! Теперь покупайте жителей.');
-  } catch(e) { console.error('[VK] beacon:', e); }
+    
+    ev.player.sendMessage('§a[Ратуша] Деревня создана!');
+    ev.player.sendMessage('§7• Тапните на §aмаяк §7— меню найма');
+    ev.player.sendMessage('§7• Компас теперь указывает сюда!');
+  } catch(e) {
+    console.error('[VK] Ошибка ратуши:', e);
+  }
 });
 
 world.afterEvents.playerBreakBlock.subscribe((ev) => {
   if (!ev.block.permutation.matches('vk:town_hall')) return;
   const loc = ev.block.location;
-  const ents = ev.block.dimension.getEntities({
-    type: 'vk:beacon_core',
-    location: { x: loc.x + 0.5, y: loc.y + 1.0, z: loc.z + 0.5 },
-    maxDistance: 2
-  });
-  ents.forEach(e => e.remove());
+  const villages = dm.getVillages();
+  const vl = villages.find(v => v.townHallLoc === loc.x+','+loc.y+','+loc.z);
+  if (vl) {
+    try {
+      const beacon = world.getEntity(vl.beaconId);
+      if (beacon) beacon.remove();
+    } catch(e) {}
+    dm.removeVillage(vl.id);
+  }
 });
 
-// ============ РАТУША: ПРОДАЖА ЖИТЕЛЕЙ ============
-world.afterEvents.playerInteractWithBlock.subscribe(async (ev) => {
-  if (!ev.block.permutation.matches('vk:town_hall')) return;
-  ev.cancel = true;
-  await openTownHall(ev.player, ev.block);
-});
-
-async function openTownHall(player, block) {
-  const inv = player.getComponent('minecraft:inventory').container;
-  const em = countItem(inv, 'minecraft:emerald');
-  
-  const form = new ActionFormData()
-    .title('§a§lРатуша')
-    .body('§7Ваши изумруды: §e' + em + '\\n§7Нанять жителя:')
-    .button('§e🔨 Строитель §8(3 из.)\\n§7Даёт маркеры построек')
-    .button('§c⚔️ Воин §8(10 из.)\\n§7Защита деревни')
-    .button('§b⛏️ Шахтёр §8(15 из.)\\n§7Добывает руду')
-    .button('§a🪓 Дровосек §8(10 из.)\\n§7Рубит деревья');
-  
-  try {
-    const res = await form.show(player);
-    if (res.canceled) return;
-    
-    const jobs = ['builder','warrior','miner','lumberjack'];
-    const job = jobs[res.selection];
-    const data = JOBS[job];
-    
-    if (em < data.cost) {
-      player.sendMessage('§c[Ратуша] Нужно ' + data.cost + ' изумрудов! У вас: ' + em);
-      return;
-    }
-    
-    removeItems(inv, 'minecraft:emerald', data.cost);
-    
-    // Спавним жителя
-    const loc = block.location;
-    const ent = block.dimension.spawnEntity(data.entityId, {
-      x: loc.x + 1.5, y: loc.y, z: loc.z + 1.5
-    });
-    
-    // Сохраняем данные жителя
-    const villData = {
-      id: 'v_' + Date.now() + '_' + Math.floor(Math.random()*1000),
-      entityId: ent.id,
-      job: job,
-      name: data.name,
-      level: 1,
-      xp: 0,
-      weaponLevel: 0,
-      armorLevel: 0,
-      weapon: 'none',
-      state: 'idle',
-      inventory: {}
-    };
-    
-    if (job === 'warrior') {
-      villData.weapon = 'sword';
-      villData.weaponLevel = 1;
-    }
-    
-    dm.saveVillager(villData);
-    
-    // Устанавливаем имя
-    ent.nameTag = data.name + ' §8[#' + dm.getVillagers().length + ']';
-    
-    player.sendMessage('§a[Ратуша] Нанят: ' + data.name + '! Нажмите на него для взаимодействия.');
-  } catch(e) { console.error('[VK] townhall:', e); }
-}
-
-// ============ ВЗАИМОДЕЙСТВИЕ С ЖИТЕЛЯМИ ============
+// ============ ТАП НА МАЯК / ЖИТЕЛЯ ============
 world.afterEvents.playerInteractWithEntity.subscribe(async (ev) => {
   const ent = ev.target;
+  
+  if (ent.typeId === 'vk:beacon_core') {
+    ev.cancel = true;
+    const vl = dm.findVillageByBeacon(ent.id);
+    if (!vl) {
+      ev.player.sendMessage('§c[Маяк] Деревня не найдена!');
+      return;
+    }
+    await openKingdomMenu(ev.player, vl);
+    return;
+  }
+  
   const jobMap = {
     'vk:builder': 'builder',
     'vk:warrior': 'warrior',
@@ -719,415 +596,309 @@ world.afterEvents.playerInteractWithEntity.subscribe(async (ev) => {
   if (!jobMap[ent.typeId]) return;
   ev.cancel = true;
   
-  const v = dm.getVillagerByEntity(ent.id);
-  if (!v) {
-    ev.player.sendMessage('§c[Ошибка] Житель не зарегистрирован!');
-    return;
-  }
+  const v = dm.getV().find(x => x.eid === ent.id);
+  if (!v) { ev.player.sendMessage('§cЖитель не найден!'); return; }
+  
+  const vl = dm.getVillages().find(x => x.id === v.villageId) || dm.getVillages()[0];
+  if (!vl) { ev.player.sendMessage('§cДеревня не найдена!'); return; }
   
   switch(v.job) {
-    case 'builder': await builderUI(ev.player, v, ent); break;
-    case 'warrior': await warriorUI(ev.player, v, ent); break;
-    case 'miner': await minerUI(ev.player, v, ent); break;
-    case 'lumberjack': await lumberjackUI(ev.player, v, ent); break;
+    case 'builder': await builderUI(ev.player, v, vl); break;
+    case 'warrior': await warriorUI(ev.player, v); break;
+    case 'miner': await minerUI(ev.player, v, vl); break;
+    case 'lumberjack': await lumberjackUI(ev.player, v, vl); break;
   }
 });
 
-// ============ СТРОИТЕЛЬ ============
-async function builderUI(player, v, ent) {
+async function openKingdomMenu(player, vl) {
+  const villagers = dm.getV();
   const inv = player.getComponent('minecraft:inventory').container;
   const em = countItem(inv, 'minecraft:emerald');
+  
+  const counts = { builder: 0, warrior: 0, miner: 0, lumberjack: 0 };
+  villagers.forEach(v => { if (counts[v.job] !== undefined) counts[v.job]++; });
+  
+  const wood = countInChest(vl, 'minecraft:oak_log');
+  const stone = countInChest(vl, 'minecraft:cobblestone');
+  
+  const form = new ActionFormData()
+    .title('§a§lКоролевство')
+    .body('§7💎 Изумруды: §e' + em +
+          '\\n§7🪵 Дерево: §6' + wood +
+          '\\n§7🪨 Камень: §8' + stone +
+          '\\n\\n§7Жителей: §f' + villagers.length +
+          '\\n§e• Строителей: §f' + counts.builder +
+          '\\n§c• Воинов: §f' + counts.warrior +
+          '\\n§b• Шахтёров: §f' + counts.miner +
+          '\\n§a• Дровосеков: §f' + counts.lumberjack)
+    .button('§e🔨 Нанять Строителя §8(3 💎)')
+    .button('§c⚔️ Нанять Воина §8(10 💎)')
+    .button('§b⛏️ Нанять Шахтёра §8(15 💎)')
+    .button('§a🪓 Нанять Дровосека §8(10 💎)')
+    .button('§8✖ Закрыть');
+  
+  try {
+    const res = await form.show(player);
+    if (res.canceled || res.selection === 4) return;
+    
+    const jobs = ['builder','warrior','miner','lumberjack'];
+    const job = jobs[res.selection];
+    const data = JOBS[job];
+    
+    if (em < data.cost) {
+      player.sendMessage('§cНужно ' + data.cost + ' 💎!');
+      return;
+    }
+    
+    removeItems(inv, 'minecraft:emerald', data.cost);
+    
+    const [bx, by, bz] = vl.beaconLoc.split(',').map(Number);
+    const ent = player.dimension.spawnEntity(data.eid, { x: bx + 2, y: by, z: bz });
+    
+    const vData = {
+      id: 'v' + Date.now() + '_' + Math.floor(Math.random()*1000),
+      eid: ent.id,
+      job: job,
+      name: data.name,
+      villageId: vl.id,
+      level: 1,
+      weaponLevel: 0,
+      armorLevel: 0,
+      state: 'idle',
+      inv: {}
+    };
+    
+    dm.saveV(vData);
+    ent.nameTag = data.name + ' #' + villagers.length;
+    player.sendMessage('§aНанят: ' + data.name + '!');
+  } catch(e) { console.error('[VK] menu:', e); }
+}
+
+async function builderUI(player, v, vl) {
+  const wood = countInChest(vl, 'minecraft:oak_log');
+  const stone = countInChest(vl, 'minecraft:cobblestone');
   
   const form = new ActionFormData()
     .title('§e🔨 Строитель')
-    .body('§7Изумруды: §e' + em + '\\n§7Выберите постройку — получите маркер.')
-    .button('§6🏠 Дом (1 место) §8(10 из.)')
-    .button('§6🏡 Дом (2 места) §8(18 из.)')
-    .button('§6🏘️ Дом (4 места) §8(35 из.)')
-    .button('§7⛏️ Шахта §8(20 из.)')
-    .button('§8🔨 Кузница §8(15 из.)');
+    .body('§7🪵 Дерево: §6' + wood + '\\n§7🪨 Камень: §8' + stone)
+    .button('§6🏠 Дом (1) §8(🪵10 + 🪨5)')
+    .button('§6🏡 Дом (2) §8(🪵18 + 🪨10)')
+    .button('§6🏘️ Дом (4) §8(🪵35 + 🪨20)')
+    .button('§7⛏️ Шахта §8(🪵20 + 🪨15)')
+    .button('§8🔨 Кузница §8(🪵15 + 🪨10)')
+    .button('§8✖ Закрыть');
   
   const res = await form.show(player);
-  if (res.canceled) return;
+  if (res.canceled || res.selection === 5) return;
   
-  const types = ['house_small','house_medium','house_large','mine','smithy'];
+  const types = ['house1','house2','house4','mine','smithy'];
   const type = types[res.selection];
   const build = BUILDS[type];
   
-  if (em < build.cost) {
-    player.sendMessage('§c[Строитель] Нужно ' + build.cost + ' изумрудов!');
+  if (wood < build.wood || stone < build.stone) {
+    player.sendMessage('§cНе хватает ресурсов!');
+    player.sendMessage('§7Нужно: §6🪵' + build.wood + ' §8🪨' + build.stone);
     return;
   }
   
-  removeItems(inv, 'minecraft:emerald', build.cost);
+  removeFromChest(vl, 'minecraft:oak_log', build.wood);
+  removeFromChest(vl, 'minecraft:cobblestone', build.stone);
   
-  // Даём маркер
-  const marker = makeMarker(type, build.name);
-  const added = inv.addItem(marker);
-  if (added !== null && added !== undefined) {
-    player.sendMessage('§c[Строитель] Инвентарь полон!');
-    return;
+  const loc = player.location;
+  const buildLoc = { x: Math.floor(loc.x) + 3, y: Math.floor(loc.y), z: Math.floor(loc.z) };
+  
+  try {
+    player.dimension.setBlockType(build.block, buildLoc);
+    dm.saveB({ id: 'b' + Date.now(), type: type, loc: buildLoc.x + ',' + buildLoc.y + ',' + buildLoc.z });
+    player.sendMessage('§aПостроено: ' + build.name + '!');
+  } catch(e) {
+    player.sendMessage('§cОшибка постройки!');
+    addToChest(vl, 'minecraft:oak_log', build.wood);
+    addToChest(vl, 'minecraft:cobblestone', build.stone);
   }
-  
-  player.sendMessage('§a[Строитель] Получен маркер: ' + build.name);
-  player.sendMessage('§7Поставьте маркер на землю — я начну строить!');
 }
 
-// ============ УСТАНОВКА МАРКЕРА ============
-world.afterEvents.playerInteractWithBlock.subscribe(async (ev) => {
-  const p = ev.player;
-  const main = p.getComponent('minecraft:inventory').container.getItem(p.selectedSlotIndex);
-  if (!main || main.typeId !== 'minecraft:candle') return;
-  
-  const buildType = main.getDynamicProperty('vk_build_type');
-  if (!buildType) return;
-  
-  ev.cancel = true;
-  
-  const build = BUILDS[buildType];
-  if (!build) return;
-  
-  // Ставим блок постройки
-  const faceLoc = ev.block.offset(ev.blockFace);
-  try {
-    p.dimension.setBlockType(build.block, faceLoc);
-    
-    // Удаляем маркер из руки
-    const inv = p.getComponent('minecraft:inventory').container;
-    const cur = inv.getItem(p.selectedSlotIndex);
-    if (cur && cur.amount > 1) {
-      cur.amount--;
-      inv.setItem(p.selectedSlotIndex, cur);
-    } else {
-      inv.setItem(p.selectedSlotIndex, new ItemStack('minecraft:air', 0));
-    }
-    
-    // Сохраняем постройку
-    dm.saveBuild({
-      id: 'b_' + Date.now(),
-      type: buildType,
-      location: faceLoc.x + ',' + faceLoc.y + ',' + faceLoc.z,
-      built: true,
-      builders: 1
-    });
-    
-    p.sendMessage('§a[Постройка] ' + build.name + ' возведена!');
-    
-    // Спавним частицы
-    p.dimension.runCommand('particle minecraft:large_explosion ' + faceLoc.x + ' ' + (faceLoc.y+1) + ' ' + faceLoc.z);
-  } catch(e) {
-    p.sendMessage('§c[Ошибка] Не удалось построить!');
-    console.error(e);
-  }
-});
-
-// ============ ВОИН ============
-async function warriorUI(player, v, ent) {
+async function warriorUI(player, v) {
   const inv = player.getComponent('minecraft:inventory').container;
   const em = countItem(inv, 'minecraft:emerald');
-  
-  const wCost = v.weaponLevel < 5 ? (v.weaponLevel + 1) * 5 : null;
-  const aCost = v.armorLevel < 5 ? (v.armorLevel + 1) * 8 : null;
+  const cost = (v.weaponLevel + 1) * 5;
   
   const form = new ActionFormData()
-    .title('§c⚔️ Воин §8(Ур. ' + v.level + ')')
-    .body('§7Оружие: §f' + (v.weapon || 'нет') + ' §8(Ур. ' + v.weaponLevel + ')\\n§7Броня: §fУр. ' + v.armorLevel + '\\n§7Изумруды: §e' + em)
-    .button('§6🗡️ Сменить оружие')
-    .button(wCost ? '§6⬆️ Прокачать оружие §8(' + wCost + ' из.)' : '§8🗡️ Оружие МАКС')
-    .button(aCost ? '§6⬆️ Прокачать броню §8(' + aCost + ' из.)' : '§8🛡️ Броня МАКС')
+    .title('§c⚔️ Воин §8(Ур. ' + v.weaponLevel + ')')
+    .body('§7💎 Изумруды: §e' + em)
+    .button('§6⬆️ Прокачать оружие §8(' + cost + ' 💎)')
     .button('§a🚶 Патрулировать')
-    .button('§8⏸️ Стоять на месте');
+    .button('§8⏸️ Стоять')
+    .button('§8✖ Закрыть');
   
   const res = await form.show(player);
-  if (res.canceled) return;
+  if (res.canceled || res.selection === 3) return;
   
   if (res.selection === 0) {
-    await weaponSelectUI(player, v);
-  } else if (res.selection === 1 && wCost) {
-    if (em < wCost) { player.sendMessage('§cНужно ' + wCost + ' изумрудов!'); return; }
-    removeItems(inv, 'minecraft:emerald', wCost);
+    if (em < cost) { player.sendMessage('§cНужно ' + cost + ' 💎!'); return; }
+    removeItems(inv, 'minecraft:emerald', cost);
     v.weaponLevel++;
-    dm.saveVillager(v);
-    player.sendMessage('§a[Воин] Оружие улучшено до уровня ' + v.weaponLevel + '!');
-  } else if (res.selection === 2 && aCost) {
-    if (em < aCost) { player.sendMessage('§cНужно ' + aCost + ' изумрудов!'); return; }
-    removeItems(inv, 'minecraft:emerald', aCost);
-    v.armorLevel++;
-    dm.saveVillager(v);
-    player.sendMessage('§a[Воин] Броня улучшена до уровня ' + v.armorLevel + '!');
-  } else if (res.selection === 3) {
+    dm.saveV(v);
+    player.sendMessage('§aОружие улучшено до ур. ' + v.weaponLevel + '!');
+  } else if (res.selection === 1) {
     v.state = 'patrol';
-    dm.saveVillager(v);
-    player.sendMessage('§a[Воин] Патрулирует территорию!');
-  } else if (res.selection === 4) {
+    dm.saveV(v);
+    player.sendMessage('§aВоин патрулирует!');
+  } else if (res.selection === 2) {
     v.state = 'idle';
-    dm.saveVillager(v);
-    player.sendMessage('§7[Воин] Стоит на месте.');
+    dm.saveV(v);
+    player.sendMessage('§7Воин стоит.');
   }
 }
 
-async function weaponSelectUI(player, v) {
-  const form = new ActionFormData()
-    .title('§6Выбор оружия')
-    .button('§e🗡️ Меч')
-    .button('§e🏹 Лук')
-    .button('§e🪓 Топор');
-  
-  const res = await form.show(player);
-  if (res.canceled) return;
-  
-  const weapons = ['sword', 'bow', 'axe'];
-  v.weapon = weapons[res.selection];
-  dm.saveVillager(v);
-  player.sendMessage('§a[Воин] Оружие: ' + v.weapon + '!');
-}
-
-// ============ ШАХТЁР ============
-async function minerUI(player, v, ent) {
-  const inv = player.getComponent('minecraft:inventory').container;
-  const em = countItem(inv, 'minecraft:emerald');
-  
+async function minerUI(player, v, vl) {
   const form = new ActionFormData()
     .title('§b⛏️ Шахтёр')
-    .body('§7Изумруды: §e' + em + '\\n§7Ресурсы у шахтёра: §f' + JSON.stringify(v.inventory || {}))
-    .button('§e🕯️ Стак факелов §8(1 изумруд)')
-    .button('§7⛏️ Идти в шахту\\n§8Копать 3x3')
-    .button('§a📦 Отдать ресурсы\\n§8Передать игроку')
-    .button('§8⏸️ Стоять');
+    .body('§7Состояние: §f' + v.state)
+    .button('§7⛏️ Идти копать')
+    .button('§8⏸️ Стоять')
+    .button('§8✖ Закрыть');
   
   const res = await form.show(player);
-  if (res.canceled) return;
+  if (res.canceled || res.selection === 2) return;
   
   if (res.selection === 0) {
-    if (em < 1) { player.sendMessage('§cНужен 1 изумруд!'); return; }
-    removeItems(inv, 'minecraft:emerald', 1);
-    const torch = new ItemStack('minecraft:torch', 64);
-    const added = inv.addItem(torch);
-    if (added === null || added === undefined) {
-      player.sendMessage('§a[Шахтёр] +64 факелов!');
-    } else {
-      player.sendMessage('§cИнвентарь полон!');
-    }
-  } else if (res.selection === 1) {
     v.state = 'mining';
-    dm.saveVillager(v);
-    player.sendMessage('§a[Шахтёр] Идёт в шахту копать 3x3!');
-  } else if (res.selection === 2) {
-    // Отдаём ресурсы игроку
-    const resources = v.inventory || {};
-    let given = 0;
-    for (const [item, count] of Object.entries(resources)) {
-      if (count > 0) {
-        const stack = new ItemStack(item, count);
-        const added = inv.addItem(stack);
-        if (added === null || added === undefined) {
-          given += count;
-          resources[item] = 0;
-        }
-      }
-    }
-    v.inventory = resources;
-    dm.saveVillager(v);
-    player.sendMessage('§a[Шахтёр] Передано предметов: ' + given);
-  } else if (res.selection === 3) {
+    dm.saveV(v);
+    player.sendMessage('§a[Шахтёр] Идёт копать!');
+  } else if (res.selection === 1) {
     v.state = 'idle';
-    dm.saveVillager(v);
+    dm.saveV(v);
     player.sendMessage('§7[Шахтёр] Стоит.');
   }
 }
 
-// ============ ДРОВОСЕК ============
-async function lumberjackUI(player, v, ent) {
+async function lumberjackUI(player, v, vl) {
   const form = new ActionFormData()
     .title('§a🪓 Дровосек')
-    .body('§7Брёвна у дровосека: §f' + (v.inventory?.log || 0) + '\\n§7Саженцы: §f' + (v.inventory?.sapling || 0))
-    .button('§a🪓 Рубить дерево\\n§8Найти и срубить ближайшее')
-    .button('§e📦 Отдать брёвна\\n§8Передать игроку')
-    .button('§8⏸️ Стоять');
+    .body('§7Состояние: §f' + v.state)
+    .button('§a🪓 Рубить дерево')
+    .button('§8⏸️ Стоять')
+    .button('§8✖ Закрыть');
   
   const res = await form.show(player);
-  if (res.canceled) return;
+  if (res.canceled || res.selection === 2) return;
   
   if (res.selection === 0) {
     v.state = 'chopping';
-    v.targetPlayer = player.id;
-    dm.saveVillager(v);
-    player.sendMessage('§a[Дровосек] Идёт рубить дерево!');
+    dm.saveV(v);
+    player.sendMessage('§a[Дровосек] Идёт рубить!');
   } else if (res.selection === 1) {
-    const inv = player.getComponent('minecraft:inventory').container;
-    const logs = v.inventory?.log || 0;
-    if (logs > 0) {
-      const stack = new ItemStack('minecraft:oak_log', logs);
-      const added = inv.addItem(stack);
-      if (added === null || added === undefined) {
-        v.inventory.log = 0;
-        dm.saveVillager(v);
-        player.sendMessage('§a[Дровосек] + ' + logs + ' брёвен!');
-      } else {
-        player.sendMessage('§cИнвентарь полон!');
-      }
-    } else {
-      player.sendMessage('§7[Дровосек] У меня нет брёвен.');
-    }
-  } else if (res.selection === 2) {
     v.state = 'idle';
-    dm.saveVillager(v);
+    dm.saveV(v);
     player.sendMessage('§7[Дровосек] Стоит.');
   }
 }
 
-// ============ КНИГА: ПАНЕЛЬ УПРАВЛЕНИЯ ============
-world.afterEvents.itemUse.subscribe(async (ev) => {
-  const item = ev.itemStack;
-  if (item.typeId !== 'minecraft:book') return;
-  if (item.nameTag !== '§6§lКнига Королевства') return;
-  
-  await openBookUI(ev.player);
-});
-
-async function openBookUI(player) {
-  const villagers = dm.getVillagers();
-  const builds = dm.getBuilds();
-  
-  // Считаем по профессиям
-  const counts = { builder: 0, warrior: 0, miner: 0, lumberjack: 0 };
-  villagers.forEach(v => { if (counts[v.job] !== undefined) counts[v.job]++; });
-  
-  const form = new ActionFormData()
-    .title('§6§lКнига Королевства')
-    .body('§7Жителей: §f' + villagers.length +
-          '\\n§eСтроителей: §f' + counts.builder +
-          '\\n§cВоинов: §f' + counts.warrior +
-          '\\n§bШахтёров: §f' + counts.miner +
-          '\\n§aДровосеков: §f' + counts.lumberjack +
-          '\\n§7Построек: §f' + builds.length +
-          '\\n\\n§7Выберите жителя:')
-    .button('§e🔨 Строители §8(' + counts.builder + ')')
-    .button('§c⚔️ Воины §8(' + counts.warrior + ')')
-    .button('§b⛏️ Шахтёры §8(' + counts.miner + ')')
-    .button('§a🪓 Дровосеки §8(' + counts.lumberjack + ')');
-  
-  const res = await form.show(player);
-  if (res.canceled) return;
-  
-  const jobs = ['builder','warrior','miner','lumberjack'];
-  const job = jobs[res.selection];
-  const list = villagers.filter(v => v.job === job);
-  
-  if (list.length === 0) {
-    player.sendMessage('§7Нет жителей этой профессии.');
-    await openBookUI(player);
-    return;
-  }
-  
-  const listForm = new ActionFormData().title('§6Выберите жителя');
-  list.forEach((v, i) => {
-    listForm.button(v.name + ' §8(Ур. ' + v.level + ', ' + v.state + ')');
-  });
-  listForm.button('§8< Назад');
-  
-  const lr = await listForm.show(player);
-  if (lr.canceled || lr.selection === list.length) {
-    await openBookUI(player);
-    return;
-  }
-  
-  const v = list[lr.selection];
-  
-  // Открываем UI в зависимости от профессии
-  try {
-    const ent = world.getEntity(v.entityId);
-    if (!ent) {
-      player.sendMessage('§cЖитель не найден в мире!');
-      return;
-    }
-    switch(v.job) {
-      case 'builder': await builderUI(player, v, ent); break;
-      case 'warrior': await warriorUI(player, v, ent); break;
-      case 'miner': await minerUI(player, v, ent); break;
-      case 'lumberjack': await lumberjackUI(player, v, ent); break;
-    }
-  } catch(e) { console.error('[VK] book:', e); }
-}
-
-// ============ ТИК: ЛОГИКА ЖИТЕЛЕЙ ============
+// ============ ТИК: ЛОГИКА + КОМПАС ============
 system.runInterval(() => {
   try {
-    const villagers = dm.getVillagers();
-    villagers.forEach(v => {
-      const ent = world.getEntity(v.entityId);
+    // Логика жителей
+    const vs = dm.getV();
+    const villages = dm.getVillages();
+    
+    vs.forEach(v => {
+      const ent = world.getEntity(v.eid);
       if (!ent || !ent.isValid()) return;
       
-      // Шахтёр копает
-      if (v.state === 'mining') {
-        if (!v.inventory) v.inventory = {};
-        // Имитация добычи: раз в 5 секунд +1 руда
-        if (Math.random() < 0.05) {
-          const ores = ['minecraft:coal','minecraft:iron_ingot','minecraft:gold_ingot','minecraft:diamond'];
-          const ore = ores[Math.floor(Math.random()*ores.length)];
-          v.inventory[ore] = (v.inventory[ore] || 0) + 1;
-          dm.saveVillager(v);
-        }
-      }
+      const vl = villages.find(x => x.id === v.villageId) || villages[0];
+      if (!vl) return;
       
-      // Дровосек рубит
-      if (v.state === 'chopping') {
-        if (!v.inventory) v.inventory = { log: 0 };
-        if (Math.random() < 0.05) {
-          v.inventory.log = (v.inventory.log || 0) + 1;
-          dm.saveVillager(v);
-        }
-      }
-      
-      // Воин патрулирует — атакует мобов
       if (v.state === 'patrol') {
-        const nearby = ent.dimension.getEntities({
-          location: ent.location,
-          maxDistance: 10,
-          families: ['monster']
+        const mobs = ent.dimension.getEntities({
+          location: ent.location, maxDistance: 8, families: ['monster']
         });
-        if (nearby.length > 0 && Math.random() < 0.1) {
-          const target = nearby[0];
-          const dmg = 5 + v.weaponLevel * 3;
-          try { target.applyDamage(dmg, { damagingEntity: ent }); } catch(e) {}
+        if (mobs.length > 0 && Math.random() < 0.05) {
+          try { mobs[0].applyDamage(5 + v.weaponLevel * 2); } catch(e) {}
         }
+      }
+      
+      if (v.state === 'mining' && Math.random() < 0.03) {
+        addToChest(vl, 'minecraft:cobblestone', 1);
+        if (Math.random() < 0.2) {
+          const ores = ['minecraft:coal','minecraft:iron_ingot'];
+          addToChest(vl, ores[Math.floor(Math.random()*ores.length)], 1);
+        }
+      }
+      
+      if (v.state === 'chopping' && Math.random() < 0.03) {
+        addToChest(vl, 'minecraft:oak_log', 1);
       }
     });
-  } catch(e) { console.error('[VK] tick:', e); }
-}, 20);
+    
+    // КОМПАС КОРОЛЕВСТВА — обновляем actionbar у игроков с компасом в руке
+    world.getAllPlayers().forEach(p => {
+      try {
+        const inv = p.getComponent('minecraft:inventory').container;
+        const mainHand = inv.getItem(p.selectedSlotIndex);
+        
+        // Проверяем, держит ли игрок наш компас
+        if (!mainHand || mainHand.typeId !== 'minecraft:compass') return;
+        if (mainHand.nameTag !== '§a§lКомпас Королевства') return;
+        
+        const nearest = findNearestVillage(p.location);
+        
+        if (!nearest) {
+          p.onScreenDisplay.setActionBar('§7[Компас] §cДеревня не построена! Поставьте Ратушу.');
+          return;
+        }
+        
+        // Рассчитываем угол (0 = Север, 90 = Восток)
+        // atan2(dx, dz) даёт угол от оси Z (север)
+        let angleRad = Math.atan2(nearest.dx, nearest.dz);
+        let angleDeg = angleRad * 180 / Math.PI;
+        if (angleDeg < 0) angleDeg += 360;
+        
+        const arrow = getDirectionArrow(angleDeg);
+        const dist = Math.floor(nearest.distance);
+        
+        // Цвет по расстоянию
+        let color = '§a'; // зелёный — близко
+        if (dist > 200) color = '§e'; // жёлтый — средне
+        if (dist > 500) color = '§c'; // красный — далеко
+        
+        p.onScreenDisplay.setActionBar(
+          '§6👑 §fДеревня: ' + color + arrow + ' ' + dist + ' блоков'
+        );
+      } catch(e) {}
+    });
+    
+  } catch(e) {}
+}, 40); // Раз в 2 секунды
 
-// ============ ОЧИСТКА ПРИ СМЕРТИ ============
+function getDirectionArrow(angle) {
+  const arrows = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'];
+  const index = Math.round(angle / 45) % 8;
+  return arrows[index];
+}
+
 world.afterEvents.entityDie.subscribe((ev) => {
-  const dead = ev.deadEntity;
-  const v = dm.getVillagerByEntity(dead.id);
+  const v = dm.getV().find(x => x.eid === ev.deadEntity.id);
   if (v) {
-    dm.removeVillager(v.id);
-    world.getPlayers().forEach(p => p.sendMessage('§c[Королевство] ' + v.name + ' погиб!'));
+    dm.removeV(v.id);
+    world.getPlayers().forEach(p => p.sendMessage('§c' + v.name + ' погиб!'));
   }
 });
 
 world.afterEvents.worldInitialize.subscribe(() => {
-  console.warn('[VK] Villager Kingdoms v3.0 загружены!');
+  console.warn('[VK] v7.0 Compass загружены!');
 });
 `;
 
-// ============ СБОРКА ============
-async function buildAndDownload() {
+async function build() {
   const btn = document.getElementById('downloadBtn');
   const status = document.getElementById('status');
   btn.disabled = true;
-  status.textContent = '⏳ Генерация текстур...';
+  status.textContent = '⏳ Генерация...';
   
   try {
-    const [tTown, tBuilder, tWarrior, tMiner, tLumber, tBook, tMarker,
-           tHS, tHM, tHL, tMine, tSmith] = await Promise.all([
+    const [t1,t2,t3,t4,t5,t6] = await Promise.all([
       genTex(32,32,drawTownHall),
-      genTex(32,32,drawBuilder),
-      genTex(32,32,drawWarrior),
-      genTex(32,32,drawMiner),
-      genTex(32,32,drawLumberjack),
-      genTex(32,32,drawBook),
-      genTex(32,32,drawMarker),
       genTex(32,32,drawHouseSmall),
       genTex(32,32,drawHouseMed),
       genTex(32,32,drawHouseLarge),
@@ -1135,10 +906,7 @@ async function buildAndDownload() {
       genTex(32,32,drawSmithy)
     ]);
     
-    status.textContent = '⏳ Сборка архива...';
     const zip = new JSZip();
-    
-    // BP
     const bp = zip.folder('behavior_pack');
     bp.file('manifest.json', JSON.stringify(BP_MAN, null, 2));
     bp.file('blocks.json', JSON.stringify(BLOCKS_JSON, null, 2));
@@ -1156,46 +924,33 @@ async function buildAndDownload() {
     bp.file('recipes/town_hall.json', JSON.stringify(R_TOWN, null, 2));
     bp.file('scripts/main.js', MAIN_JS);
     
-    // RP
     const rp = zip.folder('resource_pack');
     rp.file('manifest.json', JSON.stringify(RP_MAN, null, 2));
     rp.file('terrain_texture.json', JSON.stringify(TERRAIN, null, 2));
-    rp.file('textures/blocks/vk_town_hall.png', tTown, { base64: true });
-    rp.file('textures/blocks/vk_house_small.png', tHS, { base64: true });
-    rp.file('textures/blocks/vk_house_medium.png', tHM, { base64: true });
-    rp.file('textures/blocks/vk_house_large.png', tHL, { base64: true });
-    rp.file('textures/blocks/vk_mine.png', tMine, { base64: true });
-    rp.file('textures/blocks/vk_smithy.png', tSmith, { base64: true });
-    rp.file('textures/entity/builder.png', tBuilder, { base64: true });
-    rp.file('textures/entity/warrior.png', tWarrior, { base64: true });
-    rp.file('textures/entity/miner.png', tMiner, { base64: true });
-    rp.file('textures/entity/lumberjack.png', tLumber, { base64: true });
-    rp.file('textures/items/book.png', tBook, { base64: true });
-    rp.file('textures/items/marker.png', tMarker, { base64: true });
+    rp.file('textures/blocks/vk_town_hall.png', t1, { base64: true });
+    rp.file('textures/blocks/vk_house_small.png', t2, { base64: true });
+    rp.file('textures/blocks/vk_house_medium.png', t3, { base64: true });
+    rp.file('textures/blocks/vk_house_large.png', t4, { base64: true });
+    rp.file('textures/blocks/vk_mine.png', t5, { base64: true });
+    rp.file('textures/blocks/vk_smithy.png', t6, { base64: true });
     rp.file('particle_effects/green_beacon.json', JSON.stringify(P_BEACON, null, 2));
     rp.file('texts/ru_RU.lang', LANG);
-    rp.file('texts/languages.json', JSON.stringify(['ru_RU','en_US']));
+    rp.file('texts/languages.json', JSON.stringify(['ru_RU']));
     
-    status.textContent = '⏳ Упаковка...';
-    const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 9 } });
-    
+    const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = 'VillagerKingdoms_v3.mcaddon';
+    a.href = url; a.download = 'VillagerKingdoms_v7.mcaddon';
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
     
-    const kb = (blob.size / 1024).toFixed(1);
-    status.textContent = '✅ Готово! Размер: ' + kb + ' KB';
-    status.style.color = '#4ade80';
+    status.textContent = '✅ Готово! ' + (blob.size/1024).toFixed(1) + ' KB';
   } catch(e) {
-    console.error(e);
-    status.textContent = '❌ Ошибка: ' + e.message;
-    status.style.color = '#ef4444';
+    status.textContent = '❌ ' + e.message;
   } finally {
     btn.disabled = false;
   }
 }
 </script>
 </body>
-</html>
+ </html>
